@@ -18,3 +18,4 @@ Although it is used for a specific purpose in our environment, you can also use 
 * Configuration
 * Integrating with EasyTravel
 * Integration with Other Applications
+* Running using Maven
