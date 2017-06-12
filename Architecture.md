@@ -1,0 +1,1 @@
+![Scenario Generator High Level Architecture](https://github.com/opsgenie/playground-scenario-generator/blob/master/scenario-generator/src/main/resources/static/images/scenario-generator-high-level.png)
