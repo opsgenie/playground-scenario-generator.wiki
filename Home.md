@@ -5,7 +5,7 @@ Playground scenario generator lives at the heart of the OpsGenie's playground. I
 
 Although it is used for a specific purpose in our environment, you can also use this application to access/run jobs on different machines. Currently, there is no persistent storage used to keep the state of the running scenarios; so, in the case of application restart all scenarios are disabled by default.
 
-* Architecture
+* [Architecture](https://github.com/opsgenie/playground-scenario-generator/wiki/Architecture)
 * Scenario Generator Main Server
 * Scenario Generator Agent
 * Integrating with EasyTravel
