@@ -17,5 +17,5 @@ Although it is used for a specific purpose in our environment, you can also use 
 * [Architecture](https://github.com/opsgenie/playground-scenario-generator/wiki/Architecture)
 * [Configuration](https://github.com/opsgenie/playground-scenario-generator/wiki/Configuration)
 * [Integrating with easyTravel](https://github.com/opsgenie/playground-scenario-generator/wiki/Integrating-with-easyTravel)
-* Integrating with Other Applications
+* [Integrating with Other Applications](https://github.com/opsgenie/playground-scenario-generator/wiki/Integrating-with-Other-Applications)
 * Running using Maven
