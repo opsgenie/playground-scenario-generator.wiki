@@ -8,24 +8,35 @@ If you want to use the jar file provided in the release part, as there is no app
 For more information about this, you can visit Running using Maven page.
 
 ## Scenario generator (server)
+For the scenario generator's main application (called server), as currently, we did not need to have an auto-discovery mechanism, we will need to tell the applications which agents exist.
 
+```
+agents.easyTravel.name=easyTravel
+agents.easyTravel.description=EasyTravel helps you travel the world
+agents.easyTravel.url=https://127.0.01:9008
 
+agents.badges.name=myApp
+agents.badges.description=My beautiful application
+agents.badges.url=http://localhost:9010
+```
+
+For each agent, you will need to have a unique key under `agents` key. Name also should be unique. Url is used to access to the agents, so it has to be a valid one.
 
 ## Scenario generator agent
-As an agent can run for one application at the same time, and there can more than one supported application in the agent itself, we will need to tell the application to run for which application. Let's say agent will work with EasyTravel application. (Supported by default)
+As an agent can run one application at the same time, and there can more than one supported application in the agent itself, we will need to tell the application to run for which application. Let's say agent will work with the easyTravel application. (Supported by default)
 
     scenario.application=easyTravel
 
-This config is to tell application to start for which application. Related service will be registered accordingly. You can see `ScenarioServiceConfig.java` file to understand more about this.
+This config is to tell the application to start for which application. Related service will be registered accordingly. You can see `ScenarioServiceConfig.java` file to understand more about this.
 ***
     easyTravel.apiUrl=http://localhost:8091
-In easyTravel's case we will need some additional configs. So, we have `EasyTravelConfigurationProperties.java` file to access easyTravel related configs. If you need something like this for your own application, you can create one and use it in the same way.
+In easyTravel's case, we will need some additional configs. So, we have `EasyTravelConfigurationProperties.java` file to access easyTravel related configs. If you need something like this for your own application, you can create one and use it in the same way.
 ***
     easyTravel.availableScenarios[0].name=CPULoad
     easyTravel.availableScenarios[0].minTime=20
     easyTravel.availableScenarios[0].maxTime=200
 
     easyTravel.availableScenarios[1].name=CrashCouchDB
-Scenarios need some basic configurations. In easyTravel's case, we decided to restrict the available error patterns so we have availableScenarios config. This config is an array and you can define as many error patterns as you want. You need to be careful about giving the exact name of the error pattern in easyTravel to the name field.
+Scenarios need some basic configurations. In easyTravel's case, we decided to restrict the available error patterns so we have the availableScenarios config. This config is an array and you can define as many error patterns as you want. You need to be careful about giving the exact name of the error pattern in easyTravel to the name field.
 
 We also have a config that specifies the minimum and maximum time allowed for a scenario. In easyTravel's case, we decide this through config (may be different for other apps). If you don't specify min and max time for a scenario, it is set as `min=60` and `max=180` seconds by default.
