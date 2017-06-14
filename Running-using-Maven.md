@@ -14,3 +14,9 @@ If you just want to run the application, you can find the jar files build under 
 [https://github.com/opsgenie/playground-scenario-generator/releases](https://github.com/opsgenie/playground-scenario-generator/releases).
 
 Create `application.properties` file and put the necessary configuration parameters as described [in the configuration page](https://github.com/opsgenie/playground-scenario-generator/wiki/Configuration). This should be done for both server and agent.
+
+You can run the application using below command.
+```
+java -jar target/scenario-generator-1.0.0-SNAPSHOT.jar
+```
+Refer to [running your Spring Boot application](https://docs.spring.io/spring-boot/docs/current/reference/html/using-boot-running-your-application.html#using-boot-running-as-a-packaged-application) for more information.
