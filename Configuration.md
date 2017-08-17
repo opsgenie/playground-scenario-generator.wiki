@@ -32,11 +32,19 @@ This config is to tell the application to start for which application. Related s
     easyTravel.apiUrl=http://localhost:8091
 In easyTravel's case, we will need some additional configs. So, we have `EasyTravelConfigurationProperties.java` file to access easyTravel related configs. If you need something like this for your own application, you can create one and use it in the same way.
 ***
-    easyTravel.availableScenarios[0].name=CPULoad
+    easyTravel.availableScenarios[0].id=CPULoad
+    easyTravel.availableScenarios[0].name=Long response times for searching/booking activities
+    easyTravel.availableScenarios[0].description=Long response times for searching/booking activities problem that consumer faces is caused by high CPU usage in the backend process that provokes an unhealthy host state. The additional CPU time is triggered in 8 separate threads independent of any searching/booking activity.
     easyTravel.availableScenarios[0].minTime=20
     easyTravel.availableScenarios[0].maxTime=200
 
-    easyTravel.availableScenarios[1].name=CrashCouchDB
-Scenarios need some basic configurations. In easyTravel's case, we decided to restrict the available error patterns so we have the availableScenarios config. This config is an array and you can define as many error patterns as you want. You need to be careful about giving the exact name of the error pattern in easyTravel to the name field.
+    easyTravel.availableScenarios[1].id=GarbageCollectionEvery10Seconds
+    easyTravel.availableScenarios[1].name=Periodic application freeze
+    easyTravel.availableScenarios[1].description=Application is frozen for a moment because of a manual full garbage collection on the Business Backend process when searching for journeys. The GC is triggered every 10 seconds.
+    easyTravel.availableScenarios[2].id=CreditCardCheckError500
+    easyTravel.availableScenarios[2].name=Credit card check error
+    easyTravel.availableScenarios[2].description=Simulates an exception while communicating with the native application. This is triggered when the credit card is validated as part of booking a journey in the customer web frontend.
+
+Scenarios need some basic configurations. In easyTravel's case, we decided to restrict the available error patterns so we have the availableScenarios config. This config is an array and you can define as many error patterns as you want. You need to be careful about giving the exact name of the error pattern in easyTravel to the id field. You can define your own name and description for easyTravel error patterns by filling name and description fields in the config.
 
 We also have a config that specifies the minimum and maximum time allowed for a scenario. In easyTravel's case, we decide this through config (may be different for other apps). If you don't specify min and max time for a scenario, it is set as `min=60` and `max=180` seconds by default.
